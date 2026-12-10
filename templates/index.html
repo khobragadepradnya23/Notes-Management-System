@@ -1,138 +1,246 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Notes Management System</title>
+    <title>NoteSpace | Dashboard</title>
+
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
+
     <script src="{{ url_for('static', filename='script.js') }}"
             defer></script>
 </head>
-<body>
 
-<header class="header">
-    <div class="header-content">
-        <div class="logo">✎ NoteSpace</div>
-        <p>Your personal space for ideas and notes</p>
-    </div>
-</header>
+<body class="dashboard-body">
 
-<main class="container">
+<div class="dashboard">
 
-    <section class="welcome">
-        <h1>My Notes</h1>
-        <p>Capture your thoughts, organize your ideas.</p>
-    </section>
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
 
-    {% with messages = get_flashed_messages(with_categories=true) %}
-        {% if messages %}
-            {% for category, message in messages %}
-                <div class="message {{ category }}">
-                    {{ message }}
-                </div>
-            {% endfor %}
-        {% endif %}
-    {% endwith %}
+        <a href="{{ url_for('index') }}" class="brand">
+            <span class="brand-icon">N</span>
+            <span>NoteSpace</span>
+        </a>
 
-    <section class="form-card">
-        <h2>＋ Create a New Note</h2>
+        <div class="sidebar-section">
+            <p class="sidebar-label">WORKSPACE</p>
 
-        <form action="{{ url_for('add_note') }}" method="POST"
-              id="noteForm">
+            <a href="#dashboard" class="sidebar-link active">
+                <span class="nav-icon">⌂</span>
+                Dashboard
+            </a>
 
-            <label for="title">Note Title</label>
-            <input type="text" id="title" name="title"
-                   maxlength="200"
-                   placeholder="Enter your note title..." required>
+            <a href="#create-note" class="sidebar-link">
+                <span class="nav-icon">＋</span>
+                Create Note
+            </a>
 
-            <label for="content">Note Content</label>
-            <textarea id="content" name="content"
-                      rows="5"
-                      placeholder="Write your thoughts here..."
-                      required></textarea>
-
-            <div class="form-footer">
-                <span id="charCount">0 characters</span>
-                <button type="submit" class="btn primary">
-                    Save Note
-                </button>
-            </div>
-        </form>
-    </section>
-
-    <section class="notes-section">
-        <div class="notes-heading">
-            <div>
-                <h2>Your Collection</h2>
-                <p>{{ notes|length }} note(s) displayed</p>
-            </div>
-
-            <form action="/" method="GET"
-                  class="search-form">
-                <input type="search" name="search"
-                       value="{{ search }}"
-                       placeholder="Search notes...">
-                <button type="submit">
-                    Search
-                </button>
-                <a href="/" class="btn secondary">Show All</a>
-            </form>
+            <a href="#notes" class="sidebar-link">
+                <span class="nav-icon">▤</span>
+                My Notes
+            </a>
         </div>
 
-        {% if notes %}
-            <div class="notes-grid">
-                {% for note in notes %}
-                    <article class="note-card">
-                        <h3>{{ note.title }}</h3>
 
-                        <p class="note-content">{{ note.content }}</p>
+    </aside>
 
-                        <p class="note-date">
-                            Created: {{ note.created_at }}
-                        </p>
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="dashboard">
 
-                        <div class="note-actions">
-                            <a class="btn secondary"
-                               href="{{ url_for('edit_note', note_id=note.id) }}">
-                                Edit
-                            </a>
-
-                            <form action="{{ url_for('delete_note',
-                                               note_id=note.id) }}"
-                                  method="POST"
-                                  class="delete-form">
-                                <button type="submit"
-                                        class="btn danger">
-                                    Delete
-                                </button>
-                            </form>
-                        </div>
-                    </article>
-                {% endfor %}
+        <!-- TOP BAR -->
+        <header class="topbar">
+            <div>
+                <p class="topbar-label">PERSONAL WORKSPACE</p>
+                <h2>Dashboard</h2>
             </div>
-        {% else %}
-            <div class="empty-state">
-                <div class="empty-icon">📝</div>
-                <h3>No notes found</h3>
+
+            
+        </header>
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-banner">
+            <div>
+                <span class="welcome-tag">WELCOME TO NOTESPACE</span>
+                <h1>Your thoughts deserve<br>their own space.</h1>
                 <p>
-                    {% if search %}
-                        Try another search term.
-                    {% else %}
-                        Create your first note using the form above.
-                    {% endif %}
+                    Capture ideas, write your thoughts and keep
+                    everything organized.
                 </p>
+
+                <a href="#create-note" class="banner-button">
+                    Create a note <span>→</span>
+                </a>
             </div>
-        {% endif %}
-    </section>
 
-</main>
+            
+        </section>
 
-<footer class="footer">
-    <p>Notes Management System | Built with Flask and MySQL</p>
-</footer>
+        <!-- FLASH MESSAGES -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- CREATE NOTE -->
+        <section class="create-section" id="create-note">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">START WRITING</span>
+                    <h2>Create a New Note</h2>
+                    <p>Put your thoughts into words.</p>
+                </div>
+
+                <div class="heading-icon">✎</div>
+            </div>
+
+            <form action="{{ url_for('add_note') }}"
+                  method="POST"
+                  id="noteForm">
+
+                <label for="title">Note Title</label>
+
+                <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    maxlength="200"
+                    placeholder="Give your note a meaningful title..."
+                    required
+                >
+
+                <label for="content">Note Content</label>
+
+                <textarea
+                    id="content"
+                    name="content"
+                    rows="4"
+                    placeholder="Start writing your thoughts here..."
+                    required
+                ></textarea>
+
+                <div class="form-footer">
+                    <span id="charCount">0 characters</span>
+
+                    <button type="submit" class="btn primary">
+                        <span>＋</span> Save Note
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- NOTES COLLECTION -->
+        <section class="notes-section" id="notes">
+
+            <div class="notes-heading">
+                <div>
+                    <span class="section-kicker">YOUR COLLECTION</span>
+                    <h2>My Notes</h2>
+                    <p>{{ notes|length }} note(s) displayed</p>
+                </div>
+
+                <form action="/" method="GET" class="search-form">
+                    <input
+                        type="search"
+                        name="search"
+                        value="{{ search }}"
+                        placeholder="Search your notes..."
+                        aria-label="Search notes"
+                    >
+
+                    <button type="submit" class="btn search-btn">
+                        Search
+                    </button>
+
+                    <a href="/" class="btn show-all">Show All</a>
+                </form>
+            </div>
+
+            {% if notes %}
+
+                <div class="notes-grid">
+
+                    {% for note in notes %}
+
+                        <article class="note-card">
+
+                            <div class="note-card-header">
+                                <span class="note-icon">▤</span>
+                                <span class="note-label">PERSONAL NOTE</span>
+                            </div>
+
+                            <h3>{{ note.title }}</h3>
+
+                            <p class="note-content">{{ note.content }}</p>
+
+                            <div class="note-date">
+                                Created: {{ note.created_at }}
+                            </div>
+
+                            <div class="note-actions">
+
+                                <a
+                                    class="btn edit-btn"
+                                    href="{{ url_for('edit_note', note_id=note.id) }}"
+                                >
+                                    Edit Note
+                                </a>
+
+                                <form
+                                    action="{{ url_for('delete_note', note_id=note.id) }}"
+                                    method="POST"
+                                    class="delete-form"
+                                >
+                                    <button type="submit"
+                                            class="btn delete-btn">
+                                        Delete
+                                    </button>
+                                </form>
+
+                            </div>
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+                    <div class="empty-icon">▤</div>
+                    <h3>No notes found</h3>
+
+                    <p>
+                        {% if search %}
+                            Try another search term.
+                        {% else %}
+                            Your collection is waiting.
+                            Create your first note above.
+                        {% endif %}
+                    </p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        <footer class="footer">
+            NoteSpace &copy; 2026 | Built with Flask and MySQL
+        </footer>
+
+    </main>
+
+</div>
 
 </body>
 </html>
-
-

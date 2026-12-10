@@ -9,6 +9,7 @@ app.secret_key = "change-this-to-a-random-secret-key"
 def get_db_connection():
     return mysql.connector.connect(
         host="localhost",
+        port=3306,
         user="root",
         password="Siya@2007",
         database="notes_db"
